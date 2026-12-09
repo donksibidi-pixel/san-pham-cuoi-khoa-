@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- Trang hiển thị lịch sử đơn hàng demo của khách hàng. -->
+<html lang="vi">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="description" content="Lịch sử đơn hàng của khách hàng Hà Nội Xưa.">
+		<title>Đơn hàng | Hà Nội Xưa</title>
+
+		<!-- Nạp font thương hiệu và stylesheet chung. -->
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+		<link rel="stylesheet" href="style.css">
+		<link rel="stylesheet" href="premium.css">
+	</head>
+	<body data-page="orders">
+		<!-- Header được core.js dựng vào vùng này. -->
+		<div id="site"></div>
+
+		<main>
+			<section class="page-intro compact">
+				<div class="container">
+					<p class="eyebrow">Hà Nội Xưa / Account</p>
+					<h1>Lịch sử<br><em>đơn hàng</em></h1>
+				</div>
+			</section>
+
+			<!-- core.js render danh sách đơn hàng từ localStorage vào vùng này. -->
+			<section class="section">
+				<div class="container" data-orders-content></div>
+			</section>
+		</main>
+
+		<!-- Footer được core.js dựng vào vùng này. -->
+		<div id="footer"></div>
+
+		<!-- data.js phải chạy trước core.js để cung cấp catalog sản phẩm. -->
+		<script src="data.js"></script>
+		<script src="core.js"></script>
+	</body>
+</html>

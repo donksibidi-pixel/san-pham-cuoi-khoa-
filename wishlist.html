@@ -1,0 +1,51 @@
+<!doctype html>
+<!-- Trang hiển thị các sản phẩm khách hàng đã lưu yêu thích. -->
+<html lang="vi">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="description" content="Danh sách sản phẩm yêu thích của Hà Nội Xưa.">
+		<title>Yêu thích | Hà Nội Xưa</title>
+
+		<!-- Nạp font thương hiệu và stylesheet chung. -->
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+		<link rel="stylesheet" href="style.css">
+		<link rel="stylesheet" href="premium.css">
+	</head>
+	<body data-page="wishlist">
+		<!-- Header được core.js dựng vào vùng này. -->
+		<div id="site"></div>
+
+		<main>
+			<section class="page-intro compact">
+				<div class="container">
+					<p class="eyebrow">Hà Nội Xưa / Collection</p>
+					<h1>Món quà<br><em>bạn lưu tâm</em></h1>
+				</div>
+			</section>
+
+			<section class="section">
+				<div class="container">
+					<!-- core.js render các sản phẩm đã lưu vào lưới này. -->
+					<div class="product-grid" data-wishlist-products></div>
+
+					<!-- Trạng thái hiển thị khi danh sách yêu thích chưa có sản phẩm. -->
+					<div class="empty-state" data-wishlist-empty hidden>
+						<h2>Danh sách đang trống</h2>
+						<p>Lưu lại những hương vị bạn muốn quay lại.</p>
+						<a class="button button-dark" href="shop.html">KHÁM PHÁ SHOP</a>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<!-- Footer được core.js dựng vào vùng này. -->
+		<div id="footer"></div>
+
+		<!-- data.js phải chạy trước core.js để cung cấp catalog sản phẩm. -->
+		<script src="data.js"></script>
+		<script src="core.js"></script>
+	</body>
+</html>
