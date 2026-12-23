@@ -3,8 +3,8 @@
   // Catalog và danh mục dùng chung cho bộ render của tất cả các trang.
   const catalog = window.HanoiXua.products;
   const categories = window.HanoiXua.categories;
-  const pageName = location.pathname.split('/').pop().replace('.html', '') || document.body.dataset.page || 'home';
-  const page = ['index', 'live', 'store'].includes(pageName) ? 'home' : pageName;
+  const pageName = document.body.dataset.page || location.pathname.split('/').pop().replace('.html', '') || 'home';
+  const page = ['index', ''].includes(pageName) ? 'home' : pageName;
   // Định dạng toàn bộ giá tiền theo chuẩn Việt Nam.
   const money = value => `${new Intl.NumberFormat('vi-VN').format(value)}đ`;
   const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
@@ -67,15 +67,11 @@
 
   function checkoutModal() { return `<dialog class="modal" data-checkout-modal><button class="modal-close" data-close-checkout type="button">×</button><div class="modal-inner"><p class="eyebrow">Thanh toán demo</p><h2>Thông tin nhận hàng</h2><form data-checkout-form><label>Họ và tên<input name="name" required autocomplete="name"></label><label>Số điện thoại<input name="phone" type="tel" required pattern="[0-9 +().-]{9,}" autocomplete="tel"></label><label>Địa chỉ nhận hàng<textarea name="address" rows="3" required autocomplete="street-address"></textarea></label><fieldset><legend>Phương thức thanh toán</legend><label><input type="radio" name="payment" value="cod" checked> Thanh toán khi nhận hàng</label><label><input type="radio" name="payment" value="online"> Thanh toán trực tuyến (chưa kết nối)</label></fieldset><button class="button button-dark" style="width:100%">XÁC NHẬN ĐẶT HÀNG</button><p class="form-message" data-checkout-message role="status"></p></form></div></dialog>`; }
 
-  function setupShell() { document.querySelector('#site').innerHTML = header();
-    document.querySelector('#footer').innerHTML = footer();
-    document.body.insertAdjacentHTML('beforeend', drawer() + authModal() + checkoutModal()); renderDrawer(); }
-
   // Bộ render sẽ dựng lại nội dung nếu HTML cũ không có marker của kiến trúc mới.
 
-  function renderHome() { let root = document.querySelector('[data-home-products]'); if (!root) { const main = document.querySelector('main'); main.innerHTML = `<section class="hero"><div class="container hero-content"><p class="eyebrow">Modern Vietnamese heritage</p><h1>Hương vị của Hà Nội,<br><em>kể lại hôm nay.</em></h1><p>Những thức quà được chọn lọc kỹ lưỡng, làm chỉn chu và gửi đi như một lời thương.</p><div class="hero-actions"><a class="button button-gold" href="shop.html">KHÁM PHÁ SẢN PHẨM <span>→</span></a><a class="text-link light-link" href="#story">Câu chuyện Hà Nội Xưa <span>↗</span></a></div></div></section><section class="section" id="story"><div class="container split"><div class="image-frame tall"><img src="https://hanoixua.com.vn/wp-content/uploads/2020/01/cau-truyen-ha-noi-xua.png" alt="Câu chuyện thương hiệu Hà Nội Xưa"></div><div class="copy"><p class="eyebrow">01 / Câu chuyện thương hiệu</p><h2>Từ ký ức xưa,<br><em>gửi đến hôm nay</em></h2><p>Ô mai, trà, nông sản sấy và những món quà thân thuộc được kể lại bằng một ngôn ngữ tinh tế, gần gũi với đời sống hiện đại.</p><a class="text-link" href="contact.html">Tìm hiểu thêm <span>→</span></a></div></div></section><section class="section collection"><div class="container"><div class="section-head"><div><p class="eyebrow">02 / Tuyển chọn</p><h2>Những vị được yêu thích</h2></div><a class="text-link" href="shop.html">Xem toàn bộ <span>→</span></a></div><div class="product-grid" data-home-products></div></div></section><section class="standards"><div class="container"><div class="section-head centered"><div><p class="eyebrow">03 / Tiêu chuẩn</p><h2>Từ nguyên liệu<br>đến món quà</h2></div></div><div class="standard-grid"><div><b>01</b><h3>Chọn nguồn</h3><p>Nguyên liệu được tuyển chọn theo mùa.</p></div><div><b>02</b><h3>Giữ vị</h3><p>Tôn trọng cách làm truyền thống.</p></div><div><b>03</b><h3>Đóng gói</h3><p>Một món quà đẹp để trao gửi.</p></div><div><b>04</b><h3>Giao đi</h3><p>Thông tin rõ ràng, trải nghiệm nhẹ nhàng.</p></div></div></div></section>`; root = document.querySelector('[data-home-products]'); } if (root) renderCards(root, catalog.filter(item => item.featured).slice(0, 4)); }
+  function renderHome() { const root = document.querySelector('[data-home-products]'); if (root) renderCards(root, catalog.filter(item => item.featured).slice(0, 4)); }
 
-  function renderShop() { let root = document.querySelector('[data-shop-products]'); if (!root) { document.querySelector('main').innerHTML = `<section class="page-intro"><div class="container"><p class="eyebrow">Hà Nội Xưa / Shop</p><h1>Tuyển chọn<br><em>hương vị quê nhà</em></h1><p>Những món quà Việt có câu chuyện, được chọn để thưởng thức và trao tặng.</p></div></section><section class="section shop-section"><div class="container"><div class="shop-toolbar"><div class="filters" data-filters></div><div class="toolbar-right"><label class="search-field"><input type="search" placeholder="Tìm sản phẩm..." data-search></label><label class="sort-field">Sắp xếp<select data-sort><option value="featured">Nổi bật</option><option value="low">Giá thấp đến cao</option><option value="high">Giá cao đến thấp</option></select></label></div></div><p class="result-count" data-result-count></p><div class="product-grid shop-grid" data-shop-products></div><div class="empty-state" data-empty hidden><h2>Chưa tìm thấy món phù hợp</h2></div></div></section>`; root = document.querySelector('[data-shop-products]'); } const filters = document.querySelector('[data-filters]'); filters.innerHTML = categories.map(category => `<button class="filter-button ${category.id === 'all' ? 'is-active' : ''}" data-category="${category.id}">${category.label}</button>`).join('');
+  function renderShop() { const root = document.querySelector('[data-shop-products]'); if (!root) return; const filters = document.querySelector('[data-filters]'); filters.innerHTML = categories.map(category => `<button class="filter-button ${category.id === 'all' ? 'is-active' : ''}" data-category="${category.id}">${category.label}</button>`).join('');
     let active = 'all';
     const update = () => { const query = document.querySelector('[data-search]').value.trim().toLocaleLowerCase('vi');
     const direction = document.querySelector('[data-sort]').value;
@@ -138,17 +134,13 @@
     window.addEventListener('scroll', () => document.querySelector('[data-header]')?.classList.toggle('is-scrolled', scrollY > 20), { passive: true });
   }
 
-  function cleanupLegacyMain() { if ((page === 'home' || page === 'shop') && !document.querySelector(page === 'home' ? '[data-home-products]' : '[data-shop-products]')) { document.querySelectorAll('main').forEach(node => node.remove());
-    document.body.insertAdjacentHTML('afterbegin', '<main></main>'); } }
-
-  function init() { if (!document.querySelector('link[href$="premium.css"]')) { const stylesheet = document.createElement('link'); stylesheet.rel = 'stylesheet'; stylesheet.href = 'premium.css';
-    document.head.append(stylesheet); } cleanupLegacyMain();
-    const existingMain = document.querySelector('main');
-    document.querySelectorAll('body > .topbar, body > header, body > footer, body > aside, body > dialog, body > .scrim').forEach(node => node.remove()); if (!document.querySelector('#site')) existingMain?.insertAdjacentHTML('beforebegin', '<div id="site"></div>'); if (!document.querySelector('#footer')) document.body.insertAdjacentHTML('beforeend', '<div id="footer"></div>');
-    const requiredMarker = { home: '[data-home-products]', shop: '[data-shop-products]', product: '[data-product-detail]', account: '[data-account-content]', orders: '[data-orders-content]', wishlist: '[data-wishlist-products]' }[page]; if (existingMain && requiredMarker && !document.querySelector(requiredMarker)) existingMain.innerHTML = '';
+  function init() {
     document.querySelector('#site').innerHTML = header();
     document.querySelector('#footer').innerHTML = footer();
-    document.body.insertAdjacentHTML('beforeend', drawer() + authModal() + checkoutModal()); if (page === 'home') renderHome(); if (page === 'shop') renderShop(); if (page === 'product') renderProduct(); if (page === 'wishlist') renderWishlist(); if (page === 'account') renderAccount(); if (page === 'orders') renderOrders(); if (page === 'contact') enhanceContact(); bindEvents(); renderDrawer(); }
+    document.body.insertAdjacentHTML('beforeend', drawer() + authModal() + checkoutModal());
+    if (page === 'home') renderHome(); if (page === 'shop') renderShop(); if (page === 'product') renderProduct(); if (page === 'wishlist') renderWishlist(); if (page === 'account') renderAccount(); if (page === 'orders') renderOrders(); if (page === 'contact') enhanceContact();
+    bindEvents(); renderDrawer();
+  }
   init();
 })();
 

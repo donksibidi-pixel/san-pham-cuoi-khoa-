@@ -17,6 +17,11 @@ button{cursor:pointer}
 .topbar strong{color:#fff}
 .site-header{position:sticky;top:0;z-index:20;background:rgba(255,253,248,.94);border-bottom:1px solid transparent;backdrop-filter:blur(15px);transition:border-color .3s,box-shadow .3s}
 .site-header.is-scrolled{border-color:var(--line);box-shadow:0 10px 30px rgba(50,25,12,.08)}
+/* Ghim header: #site chỉ bọc topbar + header nên sticky bị giới hạn trong khung này và không bao giờ dính.
+   display:contents để header "thuộc về" body và dính theo cả trang. */
+#site{display:contents}
+/* Neo (#story...) không bị header che mất tiêu đề */
+html{scroll-padding-top:130px}
 .header-main{height:82px;display:flex;align-items:center;gap:28px}
 .brand{display:flex;align-items:center;gap:11px;color:var(--red);white-space:nowrap}
 .brand-mark{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;font:700 16px Georgia,serif;color:var(--gold)}
@@ -193,6 +198,7 @@ to{opacity:1;transform:none}
 }
 
 @media(max-width:700px){.container{width:calc(100% - 32px)}
+html{scroll-padding-top:80px}
 .topbar .container{justify-content:center}
 .topbar .container span:last-child{display:none}
 .header-main{height:70px;gap:9px}
