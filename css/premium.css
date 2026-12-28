@@ -276,3 +276,10 @@ html{scroll-padding-top:80px}
 .contact-grid::before{font-size:55px;top:-55px}
 }
 
+
+.cart-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px;align-items:start}
+.cart-row{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.cart-row img{width:90px;height:100px;object-fit:cover}
+[data-profile-form] fieldset{border:0;padding:0;margin:0}
+[data-profile-form] [hidden]{display:none}
+@media(max-width:700px){.cart-layout{grid-template-columns:1fr}.cart-row{grid-template-columns:64px minmax(0,1fr)}.cart-row img{width:64px;height:72px}}
