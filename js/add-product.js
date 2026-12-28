@@ -5,7 +5,7 @@
   form.image.addEventListener('input', () => { img.hidden = !form.image.value; img.src = form.image.value; });
   img.addEventListener('error', () => img.hidden = true);
   form.addEventListener('reset', () => { img.hidden = true; note.textContent = ''; });
-  form.addEventListener('submit', e => {
+  form.addEventListener('submit', async e => {
     e.preventDefault();
     const d = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, v.replace(/[<>"]/g, '').trim()]));
     const fail = m => note.textContent = m;
@@ -18,8 +18,8 @@
     if (url.protocol !== 'https:') return fail('URL ảnh phải bắt đầu bằng https://');
     const c = categories.find(c => c.id === d.category);
     const item = { id: d.id, slug: d.id, name: d.name, category: c.id, categoryLabel: c.label, price, compareAtPrice: old || undefined, images: [url.href], shortDescription: d.shortDescription, description: d.description || d.shortDescription, ingredients: [], weight: d.weight, origin: 'Chưa cập nhật', stock: 1, reviews: 0, keywords: d.name };
-    try { const list = JSON.parse(localStorage.getItem('hanoiXuaProducts')) || []; localStorage.setItem('hanoiXuaProducts', JSON.stringify([...list, item])); }
-    catch { return fail('Không lưu được trên trình duyệt này.'); }
-    products.push(item); form.reset(); note.textContent = 'Đã lưu. Sản phẩm đã có trong Cửa hàng.';
+    const button = e.submitter; button.disabled = true; note.textContent = 'Đang lưu…';
+    try { await window.HXsave(item); products.push(item); form.reset(); note.textContent = 'Đã lưu. Sản phẩm đã có trong Cửa hàng.'; }
+    catch (err) { fail(err.message); } finally { button.disabled = false; }
   });
 })();

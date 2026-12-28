@@ -13,11 +13,10 @@
 </head>
 <body data-page="add">
   <div id="site"></div>
-  <main><section class="section"><div class="container"><h1>Thêm sản phẩm</h1><p class="note">Bản demo: sản phẩm chỉ lưu trên trình duyệt này, chưa có phân quyền quản trị.</p><form class="form-card" data-add-product novalidate><label>Tên sản phẩm *<input name="name" ></label><label>Mã (cũng là slug) *<input name="id" placeholder="o-mai-sau"></label><label>Danh mục<select name="category"></select></label><label>Giá bán (₫) *<input name="price" type="number"></label><label>Giá gốc<input name="compareAtPrice" type="number"></label><label>URL ảnh *<input name="image" placeholder="https://..."></label><img hidden alt="Xem trước ảnh" width="160"><label>Quy cách<input name="weight" placeholder="250g"></label><label>Mô tả ngắn<input name="shortDescription" ></label><label>Mô tả chi tiết<textarea name="description"></textarea></label><button class="button button-dark">LƯU SẢN PHẨM</button> <button class="button" type="reset">HỦY</button><p class="form-message" role="status"></p></form></div></section></main>
+  <main><section class="section"><div class="container"><h1>Thêm sản phẩm</h1><p class="note">Khi đã cấu hình máy chủ, chỉ tài khoản quản trị lưu được sản phẩm. Chưa cấu hình thì chỉ lưu trên trình duyệt này.</p><form class="form-card" data-add-product novalidate><label>Tên sản phẩm *<input name="name" ></label><label>Mã (cũng là slug) *<input name="id" placeholder="o-mai-sau"></label><label>Danh mục<select name="category"></select></label><label>Giá bán (₫) *<input name="price" type="number"></label><label>Giá gốc<input name="compareAtPrice" type="number"></label><label>URL ảnh *<input name="image" placeholder="https://..."></label><img hidden alt="Xem trước ảnh" width="160"><label>Quy cách<input name="weight" placeholder="250g"></label><label>Mô tả ngắn<input name="shortDescription" ></label><label>Mô tả chi tiết<textarea name="description"></textarea></label><button class="button button-dark">LƯU SẢN PHẨM</button> <button class="button" type="reset">HỦY</button><p class="form-message" role="status"></p></form></div></section></main>
   <div id="footer"></div>
   <script src="js/data.js"></script>
-  <script src="js/products.js"></script>
-  <script src="js/core.js"></script>
-<script src="js/add-product.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
 </body>
 </html>
