@@ -66,7 +66,7 @@
     document.addEventListener('click', e => { if (e.target.closest('[data-logout]')) clear(); }, true);
   } else products.push(...(get('hanoiXuaProducts') || []));
 
-  for (const src of ['js/core.js', document.querySelector('[data-add-product]') && 'js/add-product.js'].filter(Boolean)) {
+  for (const src of ['js/core.js', 'js/rules.js', document.querySelector('[data-add-product]') && 'js/add-product.js'].filter(Boolean)) {
     const s = document.createElement('script'); s.src = src; s.async = false; document.body.append(s);
   }
 })();

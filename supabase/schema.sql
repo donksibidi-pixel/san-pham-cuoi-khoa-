@@ -23,3 +23,5 @@ grant select, insert, update on public.profiles to authenticated;
 
 -- Cấp quyền quản trị (chạy SAU khi đã đăng ký tài khoản trên web):
 -- insert into public.admins select id from auth.users where email = 'email-cua-ban@example.com';
+
+alter table public.profiles add constraint phone_vn check (phone = '' or phone ~ '^(0|\+84)[35789][0-9]{8}$');
