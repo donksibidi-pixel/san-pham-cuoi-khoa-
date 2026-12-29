@@ -27,6 +27,7 @@
   };
 
   if (on) {
+    const loading = document.createElement('p'); loading.textContent = 'Đang tải…'; loading.setAttribute('role', 'status'); loading.style.cssText = 'text-align:center;padding:48px'; document.body.prepend(loading);
     try {
       if (!auth) localStorage.removeItem('hanoiXuaSession');
       else if (auth.expires_at * 1000 < Date.now() + 60000) {
@@ -36,6 +37,7 @@
     } catch (e) { auth = null; if (e.status) clear(); }
     try { (await call('/rest/v1/products?select=*')).forEach(r => { if (!products.some(p => p.id === r.id)) products.push(toProduct(r)); }); } catch (e) { console.warn(e.message); }
 
+    loading.remove();
     // Chặn ở pha capture để thay phần xử lý demo trong core.js.
     document.addEventListener('submit', async e => {
       const form = e.target, isAuth = form.matches('[data-auth-form]');

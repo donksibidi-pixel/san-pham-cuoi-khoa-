@@ -151,7 +151,7 @@
     document.querySelector('#footer').innerHTML = footer();
     document.body.insertAdjacentHTML('beforeend', drawer() + authModal() + checkoutModal());
     if (page === 'home') renderHome(); if (page === 'shop') renderShop(); if (page === 'product') renderProduct(); if (page === 'wishlist') renderWishlist(); if (page === 'account') renderAccount(); if (page === 'orders') renderOrders(); if (page === 'contact') enhanceContact();
-    renderCartPage(); bindEvents(); renderDrawer();
+    renderCartPage(); bindEvents(); renderDrawer(); window.addEventListener('storage', e => { if (e.key !== 'hanoiXuaCart') return; cart = read('hanoiXuaCart', []); updateCartUI(); renderCartPage(); renderDrawer(); });
   }
   init();
 })();
