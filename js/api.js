@@ -1,4 +1,5 @@
 (async () => {
+  await window.HXready;
   const { url, key } = window.HX_CONFIG, on = Boolean(url && key);
   const { products, categories } = window.HanoiXua;
   const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
@@ -60,6 +61,7 @@
           await call('/rest/v1/profiles', row, { Prefer: 'resolution=merge-duplicates,return=minimal' });
           set('hanoiXuaSession', { ...get('hanoiXuaSession'), ...row, id: undefined });
         }
+        await window.HXflush();
         location.reload();
       } catch (err) { note.textContent = err.message; } finally { button.disabled = false; }
     }, true);
